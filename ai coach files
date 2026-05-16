@@ -1,0 +1,336 @@
+# GYLOC AI Coach
+
+**Your AI-Powered Fitness Comeback Starts Here**
+
+GYLOC AI Coach is a premium web application designed for fitness enthusiasts over 40 making their comeback. Built with Node.js, Express, and OpenAI's GPT-4 mini model, it provides personalized workout plans, meal plans, and real-time AI coaching.
+
+## Features
+
+- **🏋️ AI Workout Plans**: Generate personalized 7-day workout routines based on your fitness level, goals, equipment, and training frequency
+- **🍽️ Smart Meal Plans**: Create nutrition strategies tailored to your fitness goals, dietary preferences, and calorie targets
+- **🔥 AI Coach Chat**: Real-time fitness coaching with a no-nonsense, motivating coach persona
+- **📱 Fully Responsive**: Beautiful dark theme with orange accents, optimized for mobile and desktop
+- **⚡ Fast & Lightweight**: Single-page application with no external dependencies (except OpenAI API)
+
+## Brand Identity
+
+- **Brand Name**: GYLOC (Get Your Lift On Crew)
+- **Tagline**: "Earn Your Armor"
+- **Color Scheme**: Black background (#0a0a0a), Orange accent (#e85d04), White text
+- **Target Audience**: Men and women over 40 making a fitness comeback
+
+## Tech Stack
+
+- **Backend**: Node.js + Express.js
+- **Frontend**: Vanilla HTML5, CSS3, JavaScript (no frameworks)
+- **AI**: OpenAI API (gpt-4.1-mini model)
+- **Deployment**: Render.com (free tier)
+
+## Project Structure
+
+```
+GYLOC-AI-Coach/
+├── server.js              # Express backend with OpenAI integration
+├── package.json           # Dependencies and scripts
+├── public/
+│   └── index.html         # Single-page application (HTML + CSS + JS)
+└── README.md              # This file
+```
+
+## Installation & Local Development
+
+### Prerequisites
+
+- Node.js 18.x or higher
+- npm or yarn package manager
+- OpenAI API key (get one at https://platform.openai.com/api-keys)
+
+### Setup Steps
+
+1. **Clone or download the project**
+   ```bash
+   cd GYLOC-AI-Coach
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set environment variables**
+   ```bash
+   export OPENAI_API_KEY="your-openai-api-key-here"
+   export PORT=3000
+   ```
+
+4. **Start the development server**
+   ```bash
+   npm start
+   ```
+
+5. **Open in browser**
+   Navigate to `http://localhost:3000`
+
+## Deployment to Render.com (Free Tier)
+
+### Step 1: Create a Render Account
+
+1. Go to [render.com](https://render.com)
+2. Click "Sign Up" and create a free account
+3. Verify your email address
+
+### Step 2: Prepare Your Code
+
+You have two options:
+
+#### Option A: Deploy via GitHub (Recommended)
+
+1. Push your code to a GitHub repository:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit: GYLOC AI Coach"
+   git branch -M main
+   git remote add origin https://github.com/YOUR-USERNAME/GYLOC-AI-Coach.git
+   git push -u origin main
+   ```
+
+2. Go to [render.com/dashboard](https://render.com/dashboard)
+3. Click "New +" and select "Web Service"
+4. Select "Connect a repository" and authorize GitHub
+5. Find and select your `GYLOC-AI-Coach` repository
+
+#### Option B: Deploy via Direct Upload
+
+1. Go to [render.com/dashboard](https://render.com/dashboard)
+2. Click "New +" and select "Web Service"
+3. Select "Public Git Repository"
+4. Enter your repository URL (or use a temporary Git URL)
+
+### Step 3: Configure the Web Service
+
+1. **Name**: Enter `gyloc-ai-coach` (or your preferred name)
+
+2. **Environment**: Select `Node`
+
+3. **Build Command**: 
+   ```
+   npm install
+   ```
+
+4. **Start Command**: 
+   ```
+   node server.js
+   ```
+
+5. **Plan**: Select `Free` (eligible for free tier)
+
+### Step 4: Set Environment Variables
+
+1. In the Render dashboard, scroll down to **Environment Variables**
+2. Click "Add Environment Variable"
+3. Add the following variable:
+   - **Key**: `OPENAI_API_KEY`
+   - **Value**: Paste your OpenAI API key (get one at https://platform.openai.com/api-keys)
+
+4. Click "Create Web Service"
+
+### Step 5: Wait for Deployment
+
+- Render will automatically build and deploy your app
+- You'll see build logs in real-time
+- Once complete, you'll get a live URL like: `https://gyloc-ai-coach.onrender.com`
+
+### Step 6: Access Your App
+
+1. Click the URL provided by Render
+2. Your GYLOC AI Coach is now live!
+
+## Important Notes for Render.com Free Tier
+
+### Limitations & Considerations
+
+- **Spin Down**: Your app will automatically spin down after 15 minutes of inactivity. The first request after spin-down will take 30-50 seconds to start.
+- **Shared Resources**: Free tier shares resources with other free apps
+- **No Custom Domain**: Free tier uses Render's subdomain (you can upgrade for custom domains)
+- **Monthly Hours**: Free tier has limited monthly hours (check Render's current limits)
+
+### Optimizing for Free Tier
+
+1. **Keep API calls efficient**: The OpenAI API has usage-based pricing. Monitor your usage at https://platform.openai.com/account/billing/overview
+
+2. **Set up alerts**: Configure billing alerts in your OpenAI account to avoid unexpected charges
+
+3. **Use gpt-4.1-mini**: This is the most cost-effective model for this use case
+
+### Upgrading Later
+
+To upgrade from free tier:
+1. Go to your service settings in Render
+2. Click "Change Plan"
+3. Select a paid plan for better performance and reliability
+
+## API Endpoints
+
+### POST /api/workout
+Generates a 7-day personalized workout plan.
+
+**Request Body:**
+```json
+{
+  "goal": "Muscle Building",
+  "fitnessLevel": "Beginner",
+  "equipment": "Full Gym",
+  "frequency": "4",
+  "location": "Gym"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "workoutPlan": "Day 1: Chest & Triceps...\n\nDay 2: Back & Biceps..."
+}
+```
+
+### POST /api/meal
+Generates a 7-day personalized meal plan.
+
+**Request Body:**
+```json
+{
+  "goal": "Muscle Building",
+  "dietPreference": "Omnivore",
+  "mealsPerDay": "4",
+  "calorieTarget": "2500"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "mealPlan": "Day 1: Breakfast - Eggs & Oatmeal...\n\nDay 2: Breakfast - Protein Pancakes..."
+}
+```
+
+### POST /api/chat
+Real-time AI coach chat.
+
+**Request Body:**
+```json
+{
+  "message": "What's the best exercise for shoulders?",
+  "conversationHistory": []
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "response": "Crew Member, overhead press is king for shoulders. Heavy, compound, builds armor. Add lateral raises for width."
+}
+```
+
+### GET /api/health
+Health check endpoint.
+
+**Response:**
+```json
+{
+  "status": "ok",
+  "message": "GYLOC AI Coach is running"
+}
+```
+
+## Troubleshooting
+
+### Issue: "OPENAI_API_KEY not found"
+**Solution**: Ensure you've set the environment variable in Render dashboard. After adding it, redeploy the service.
+
+### Issue: App is very slow on first load
+**Solution**: This is normal on Render free tier due to spin-down. The app will be faster on subsequent requests. Consider upgrading to a paid plan for consistent performance.
+
+### Issue: OpenAI API errors
+**Solution**: 
+- Check your API key is valid at https://platform.openai.com/api-keys
+- Verify you have available credits/quota
+- Check your usage at https://platform.openai.com/account/billing/overview
+
+### Issue: Chat not responding
+**Solution**: 
+- Verify OPENAI_API_KEY is set correctly
+- Check Render logs for error messages
+- Ensure your OpenAI account has available credits
+
+## Customization
+
+### Changing Brand Colors
+
+Edit `public/index.html` and modify the CSS variables in the `<style>` section:
+
+```css
+:root {
+  --bg-dark: #0a0a0a;           /* Background color */
+  --accent-orange: #e85d04;      /* Primary accent */
+  --accent-orange-light: #ff8c00; /* Hover accent */
+  --text-white: #ffffff;         /* Text color */
+}
+```
+
+### Modifying AI Coach Persona
+
+Edit `server.js` in the `/api/chat` endpoint and update the `systemPrompt` variable:
+
+```javascript
+const systemPrompt = `You are the GYLOC AI Coach — [customize your coach personality here]`;
+```
+
+### Adding New Features
+
+The app is designed to be easily extensible. Add new endpoints in `server.js` and corresponding UI in `public/index.html`.
+
+## Cost Considerations
+
+### OpenAI API Costs
+
+- **gpt-4.1-mini**: ~$0.15 per 1M input tokens, ~$0.60 per 1M output tokens
+- Typical workout plan generation: ~$0.001-0.003 per request
+- Typical meal plan generation: ~$0.001-0.003 per request
+- Chat messages: ~$0.0001-0.0005 per message
+
+**Estimated monthly cost** (assuming 100 users, 1 workout + 1 meal plan + 10 chat messages each):
+- ~$0.50-1.00/month for API calls
+- Render free tier: $0/month
+
+### Render.com Costs
+
+- **Free tier**: $0/month (with limitations)
+- **Paid tier**: Starting at $7/month for always-on service
+
+## License
+
+MIT License - Feel free to use and modify this project.
+
+## Support
+
+For issues or questions:
+1. Check the Troubleshooting section above
+2. Review Render.com documentation: https://render.com/docs
+3. Check OpenAI API documentation: https://platform.openai.com/docs
+
+## Next Steps
+
+After deployment:
+
+1. **Monitor usage**: Check your OpenAI API usage dashboard regularly
+2. **Test thoroughly**: Try all features on your live deployment
+3. **Gather feedback**: Share with users and collect feedback
+4. **Iterate**: Make improvements based on user feedback
+5. **Scale**: Upgrade to paid plans when needed for better performance
+
+---
+
+**GYLOC AI Coach** - Earn Your Armor. Get Your Lift On Crew. 🔥
